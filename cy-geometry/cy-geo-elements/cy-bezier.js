@@ -278,7 +278,7 @@ function bezierToBiarcError(bz, t0, t1, biarc) {
     }
     return maxErr;
 }
-//Para tramos rectos...
+//Para tramos rectos...por si hago el coarse
 //https://agg.sourceforge.net/antigrain.com/research/adaptive_bezier/#:~:text=Here%20we%20sum%20three%20distances,error%20(yes/no).
 
 //Aquí imito la función de elipse con idea de ir convergiendo

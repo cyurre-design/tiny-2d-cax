@@ -168,7 +168,6 @@ export function gcodeToGeometry(gcode) {
                                 }),
                             );
                         }
-                        console.log("G2", X, Y, _I, _J);
                         break;
                     default:
                         break;

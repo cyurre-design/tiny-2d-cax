@@ -139,6 +139,16 @@ export default class CyCanvasViewer extends HTMLElement {
         this.layerAxes.addEventListener("scale-change", (e) => {
             this.layerDraw.scaleChange(e.detail.scale);
         });
+        this.layerBackground.addEventListener("set-dimensions", (e) => {
+            console.log(this.canvasHandler.getZoom());
+            const z = e.detail.data.truelen / e.detail.data.len;
+
+            this.layerBackground.scale(z);
+            const zoomData = this.canvasHandler.getZoom();
+            //zoomData.zoom *= z;
+            console.log(z, zoomData.zoom);
+            this.canvasHandler.setZoom(zoomData);
+        });
         //Hasta que no he puesto el listener de zoom-end no inicializo los canvas y extents
         /**
          * @emits zoom_end auque no le corresponde, lanza la ejecución en cada ventana del ajuste de escalas
@@ -177,8 +187,13 @@ export default class CyCanvasViewer extends HTMLElement {
         const dim = this.layerBackground.setImage(image);
         this.canvasHandler.view("fgZoomInDrag", { x: 0, y: 0 }, { w: 1.1 * dim.w, h: 1.1 * dim.h });
     }
-    rotateBackground(angle) {
-        this.layerBackground.rotate(angle);
+    // rotateBackground(angle) {
+    //     this.layerBackground.rotate(angle);
+    // }
+    setZoom(z) {
+        const zoomData = this.canvasHandler.getZoom();
+        zoomData.zoom = z;
+        this.canvasHandler.setZoom(zoomData);
     }
     /**
      * Obtenemos el box que engloba todo lo que hay en la geometría y simulamos el evento de zoom con ventana

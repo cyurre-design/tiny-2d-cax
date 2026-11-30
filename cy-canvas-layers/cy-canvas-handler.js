@@ -183,8 +183,7 @@ export default class CyCanvasHandler {
         return { zoom: this.zoom, midPoint: this.midPoint };
     }
     setZoom(config) {
-        this.zoom = config.zoom;
-        this.midPoint = config.midPoint;
+        this.view("fgSetZoom", config.zoom, config.midPoint);
     }
     setMouseTolerance(mouseTolerance) {
         this.mouseTolerance = mouseTolerance;
@@ -284,6 +283,9 @@ export default class CyCanvasHandler {
             case "fgZoomInDrag":
                 this.zoom = Math.max(e.w / this.initialExtents.w, e.h / this.initialExtents.h);
                 [this.midPoint.x, this.midPoint.y] = [m.x, m.y];
+                break;
+            case "fgSetZoom":
+                this.zoom = m;
                 break;
             case "fgZoomIn":
                 this.zoom = this.zoom * 0.9;

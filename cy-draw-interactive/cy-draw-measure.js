@@ -57,7 +57,11 @@ export class DrawMeasure extends DrawBasic {
             this.background.rotate(data.rotimg);
         } else if (idn === "truelen") {
             this.data.truelen = data.truelen;
-            if (this.data.len && this.data.truelen) this.background.scale(this.data.truelen / this.data.len);
+            if (this.data.len && this.data.truelen) {
+                // this.background.scale(this.data.truelen / this.data.len);
+                this.background.dispatchEvent(new CustomEvent("set-dimensions", { bubbles: true, composed: true, detail: { data: this.data } }));
+                //y zoomeamos lo contrario para intentar dejar la imagen como estaba
+            }
         }
     };
     drawP2P = (pi) => {

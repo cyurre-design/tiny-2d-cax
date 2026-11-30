@@ -25,7 +25,7 @@ export class DrawPocket extends DrawBasic {
     select = (pi) => {
         const found = this.layerDraw.hover(pi.x, pi.y, undefined, true);
         if (found === undefined) return;
-        if (found[0].type !== "path" && found[0].type !== "polygon") return undefined;
+        if (found[0].type !== "path" && found[0].type !== "polygon" && found[0].type !== "circle") return undefined;
         this.paths.push(found[0]);
         return found[0];
     };

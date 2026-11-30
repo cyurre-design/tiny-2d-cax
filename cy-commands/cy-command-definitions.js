@@ -1,7 +1,7 @@
 import { createHistorySystem } from "./cy-command-manager.js";
 import { linkPaths, unlinkPaths } from "../cy-geometry/cy-geometry-link-paths.js";
 import { pathBoolean } from "../cy-geometry/cy-path-boolean.js";
-import { polygonToPath } from "../cy-geometry/cy-geometry-basic-elements.js";
+import { polygonToPath, circleToPath } from "../cy-geometry/cy-geometry-basic-elements.js";
 import { parallelOffset } from "../cy-geometry/cy-path-offset.js";
 import { pathToSpline } from "../cy-geometry/cy-geo-elements/cy-path.js";
 
@@ -232,7 +232,7 @@ export function commandPocket(paths, co, ci, tolerance) {
             this.copiaBefore = JSON.stringify(p);
             //const oldPaths = paths;  //pueden ser polígonos
             //si son polígonos los paso a paths
-            let newPaths = paths.map((p) => (p.type === "polygon" ? polygonToPath(p) : p));
+            let newPaths = paths.map((p) => (p.type === "polygon" ? polygonToPath(p) : p.type === "circle" ? circleToPath(p) : p));
             const result = parallelOffset(newPaths[0], co);
             if (result.error === false && result.paths.length !== 0) {
                 //oldPaths.forEach(path =>  p.deleteBlock(path));

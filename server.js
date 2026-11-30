@@ -1,5 +1,5 @@
 ﻿// JavaScript source code
-'use strict'
+"use strict";
 
 var nodepath = "C:/nodejs/node_modules/";
 var express = require(nodepath + "express");
@@ -7,26 +7,26 @@ var express = require(nodepath + "express");
 //main app
 var main = express();
 
-const fs = require('node:fs');
-const { resolve } = require("path");
+const fs = require("node:fs");
+//const { resolve } = require("path");
 
-var sys = require("util");
+//var sys = require("util");
 
 //*********************************************************************************
 //******************     FONTS ****************************************************
 //*********************************************************************************
-main.get('/useFont', function(request,response){
+main.get("/useFont", function (request, response) {
     let fontName = request.query.fontName;
     response.send(fs.readFileSync(`./files/fonts/${fontName}.ttf`));
 });
 
-main.get('/getFontNames', function(request,response){
-    let fonts = fs.readdirSync('./files/fonts').filter(f=>f.endsWith('.ttf')).map(f=>f.slice(0,-4)) ;
+main.get("/getFontNames", function (request, response) {
+    let fonts = fs
+        .readdirSync("./files/fonts")
+        .filter((f) => f.endsWith(".ttf"))
+        .map((f) => f.slice(0, -4));
     response.send(JSON.stringify(fonts));
 });
-
-
-
 
 /* 
 const SerialPort = require(nodepath + 'serialport');
@@ -46,7 +46,7 @@ parser.on('data', (line)=>console.log(line)); // se chequearía el ready viendo 
 //var xml2js = require('C:/program files/nodejs/node_modules/xml2js');
 //var parseString = new xml2js.Parser({ explicitArray: false }).parseString;
 main.use(express.static(__dirname));
-main.use('/nodemodules', express.static("C:/nodejs/node_modules/"));
+main.use("/nodemodules", express.static("C:/nodejs/node_modules/"));
 //main.use('/scripts', express.static("../libraryhmi/scripts"));
 //main.use('/fg-components', express.static(__dirname));
 
@@ -56,23 +56,19 @@ console.log(__dirname);
 //main.use('/scripts', express.static("C:/lana/git/hmi/library/scripts"));
 //main.use('/scripts', express.static(__dirname + "/node_modules/fg-components-aotek/scripts"));
 
-
-
-
-
 //***************************************************************************************
 //              Funciones de lectura y escritura, servicios
 //***************************************************************************************
 //
 //
-const resetAscii = String.fromCharCode(0x78,13);
+// const resetAscii = String.fromCharCode(0x78,13);
 
-const grblCommands = {
-    settings: '$$\n', params: '$#\n', parser_state: '$G\n', startup: '$N\n', check_mode: '$C\n', kill_alarm : '$X\n',
-    cycle_start: '~\n', feed_hold: '!\n', status: '?\n', reset: resetAscii
-}
+// const grblCommands = {
+//     settings: '$$\n', params: '$#\n', parser_state: '$G\n', startup: '$N\n', check_mode: '$C\n', kill_alarm : '$X\n',
+//     cycle_start: '~\n', feed_hold: '!\n', status: '?\n', reset: resetAscii
+// }
 
-let grbl_response=[];
+//let grbl_response=[];
 // parser.on('data', (data)=>{
 //     //console.log(data);
 //     grbl_response = grbl_response.concat(data.split('\n'));
@@ -80,7 +76,7 @@ let grbl_response=[];
 //         resolve()
 //         return(grbl_response);
 // });
-
+/* 
 function send_command(command){
     return new Promise((resolve, reject)=>{
         grbl_response=[];
@@ -104,8 +100,8 @@ function send_command(command){
     })
 
 }
-
-main.get('/GRBL/:command', function(request,response){
+ */
+/* main.get('/GRBL/:command', function(request,response){
     console.log(request.params);
     send_command(request.params.command.slice(1))
         .then(data=>response.send(data));
@@ -114,15 +110,13 @@ main.get('/GRBL/:command', function(request,response){
 //    response.send('OK');
     
     
-});
-
+}); */
 
 //main.use('/',function (request,response,next) { console.log(request.query); next();}),
 
 //*********************************************************************************
 //******************     FAKE *****************************************************
 //*********************************************************************************
-
 
 //*********************************************************************************
 //******************     MAIN *****************************************************
@@ -131,5 +125,3 @@ main.get('/GRBL/:command', function(request,response){
 var port = 8085;
 main.listen(port);
 console.log("listening on port: " + port);
-
-
